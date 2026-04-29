@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI FAQ Generator</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>🤖 AI FAQ Generator</h1>
+        <p class="subtitle">Generate professional FAQs instantly with AI</p>
+
+        <!-- API Status Alert -->
+        {% if not api_configured %}
+        <div class="alert alert-warning">
+            <strong>⚠️ Setup Required:</strong> Please add your Google Gemini API key to the .env file to use this application.
+        </div>
+        {% endif %}
+
+        <!-- Error Message -->
+        {% if error_message %}
+        <div class="alert alert-error">
+            <strong>❌ Error:</strong> {{ error_message }}
+        </div>
+        {% endif %}
+
+        <!-- Success Message -->
+        {% if success_message %}
+        <div class="alert alert-success">
+            {{ success_message }}
+        </div>
+        {% endif %}
+
+        <form method="POST">
+            <div class="form-group">
+                <label for="company_text">Enter Company/Product Information:</label>
+                <textarea 
+                    name="company_text"
+                    id="company_text"
+                    placeholder="Paste company description, product details, website content, or any information you want to create FAQs for..."
+                    required
+                    minlength="10"
+                    maxlength="5000"></textarea>
+                <small>Minimum 10 characters, maximum 5000 characters</small>
+            </div>
+
+            <button type="submit" class="btn-submit">Generate FAQs</button>
+        </form>
+
+        <!-- FAQs Output -->
+        {% if faqs %}
+        <div class="output">
+            <h2>📋 Generated FAQs</h2>
+            <div class="faq-content">
+                <pre>{{ faqs }}</pre>
+            </div>
+            <button onclick="copyToClipboard()" class="btn-copy">📋 Copy FAQs</button>
+        </div>
+        {% endif %}
+    </div>
+
+    <script>
+        function copyToClipboard() {
+            const faqContent = document.querySelector('.faq-content pre').textContent;
+            navigator.clipboard.writeText(faqContent).then(() => {
+                alert('FAQs copied to clipboard!');
+            }).catch(() => {
+                alert('Failed to copy FAQs');
+            });
+        }
+    </script>
+
+</body>
+</html>
